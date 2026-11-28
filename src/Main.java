@@ -17,6 +17,7 @@ class Main{
             }
         }
     }
+
     public static void manageStudents(Scanner sc, StudentService studentService){
         while(true){
             System.out.println("1.Add student");
@@ -77,12 +78,13 @@ class Main{
                         System.out.println("Invalid choice");
                 }
             }
-            catch(EntityNotFoundException e){
+            catch(EntityNotFoundException | InvalidInputException e){
                 System.out.println("Error: " + e.getMessage());
             }
 
         }
     }
+
     public static void manageCourses(Scanner sc, CourseService courseService){
     //add a course
     //view all courses
@@ -138,11 +140,12 @@ class Main{
 
                 }
             }
-            catch(EntityNotFoundException e){
+            catch(EntityNotFoundException | InvalidInputException e){
                 System.out.println("Error: " + e.getMessage());
             }
         }
     }
+
     public static void manageEnrollment(Scanner sc, EnrollmentService enrollmentService) {
         while (true) {
             System.out.println("===== ENROLLMENT MANAGEMENT =====");
@@ -209,6 +212,7 @@ class Main{
 
         }
     }
+
     public static void main(String[] args){
         Scanner sc = new Scanner(System.in);
         CourseService courseService = new CourseService();

@@ -12,11 +12,18 @@ public class StudentService {
         this.students = new ArrayList<>();
     }
 
+    private void validateName(String firstName, String lastName) {
+        if (firstName == null || firstName.isBlank() || lastName == null || lastName.isBlank()) {
+            throw new InvalidInputException("First name and last name cannot be empty.");
+        }
+    }
     //add a student (overloading methods)
     public void addStudent(String firstName, String lastName, String email, String batch){
+        validateName(firstName, lastName);
         students.add (new Student(IdGenerator.getNextStudentId(), firstName, lastName, email, batch));
     }
     public void addStudent(String firstName, String lastName, String batch){
+        validateName(firstName, lastName);
         students.add(new Student(IdGenerator.getNextStudentId(), firstName, lastName, batch));
     }
 
@@ -24,6 +31,7 @@ public class StudentService {
     public ArrayList<Student>  viewStudents(){
         return students;
     }
+
 
     //search a student by id
     public Student searchById(int id) throws EntityNotFoundException {

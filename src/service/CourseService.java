@@ -9,9 +9,14 @@ public class CourseService {
     public CourseService(){
         this.courses = new ArrayList<>();
     }
-    public void addCourse(String name, String description, int durationInWeeks){
+    public void addCourse(String name, String description, int durationInWeeks) {
+        if (name == null || name.isBlank()) {
+            throw new InvalidInputException("Course name cannot be empty.");
+        }
+        if (durationInWeeks <= 0) {
+            throw new InvalidInputException("Duration must be at least 1 week.");
+        }
         courses.add(new Course(IdGenerator.getNextCourseId(), name, description, durationInWeeks));
-
     }
 
     public Course findCourseById(int id) throws EntityNotFoundException {
